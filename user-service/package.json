@@ -1,22 +1,23 @@
-{
-  "name": "user-service",
-  "version": "1.0.0",
-  "description": "Microservice User — Auth & profils (gRPC + SQLite3 + Kafka)",
-  "main": "src/index.js",
-  "scripts": {
-    "start": "node src/index.js",
-    "dev":   "nodemon src/index.js"
-  },
-  "dependencies": {
-    "@grpc/grpc-js":      "^1.9.0",
-    "@grpc/proto-loader": "^0.7.10",
-    "better-sqlite3":     "^9.4.3",
-    "bcryptjs":           "^2.4.3",
-    "jsonwebtoken":       "^9.0.2",
-    "kafkajs":            "^2.2.4",
-    "uuid":               "^9.0.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.0.1"
-  }
+﻿{
+    "name":  "user-service",
+    "version":  "1.0.0",
+    "description":  "Microservice User â€” Auth \u0026 profils (gRPC + SQLite3 + Kafka)",
+    "main":  "src/index.js",
+    "scripts":  {
+                    "start":  "node src/index.js",
+                    "dev":  "nodemon src/index.js"
+                },
+    "dependencies":  {
+                         "@grpc/grpc-js":  "^1.9.0",
+                         "@grpc/proto-loader":  "^0.7.10",
+                         "better-sqlite3":  "^9.4.3",
+                         "bcryptjs":  "^2.4.3",
+                         "jsonwebtoken":  "^9.0.2",
+                         "kafkajs":  "^2.2.4",
+                         "uuid":  "^9.0.0",
+                         "prom-client":  "^15.1.3"
+                     },
+    "devDependencies":  {
+                            "nodemon":  "^3.0.1"
+                        }
 }
