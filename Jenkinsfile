@@ -71,6 +71,33 @@ pipeline {
                 }
             }
         }
+        stage('Deploy to EC2') {
+            steps {
+                withCredentials([
+                    usernamePassword(credentialsId: 'aws-credentials', usernameVariable: 'AWS_ACCESS_KEY_ID', passwordVariable: 'AWS_SECRET_ACCESS_KEY'),
+                    string(credentialsId: 'aws-session-token', variable: 'AWS_SESSION_TOKEN'),
+                    file(credentialsId: 'ec2-ssh-key', variable: 'SSH_KEY')
+                ]) {
+                    sh '''
+                        chmod 400 $SSH_KEY
+                        ssh -o StrictHostKeyChecking=no -i $SSH_KEY ec2-user@3.82.46.209 "
+                            export AWS_ACCESS_KEY_ID='${AWS_ACCESS_KEY_ID}'
+                            export AWS_SECRET_ACCESS_KEY='${AWS_SECRET_ACCESS_KEY}'
+                            export AWS_SESSION_TOKEN='${AWS_SESSION_TOKEN}'
+                            export AWS_DEFAULT_REGION='us-east-1'
+                            export ECR_REGISTRY='731152376232.dkr.ecr.us-east-1.amazonaws.com'
+                            export IMAGE_TAG='${BUILD_NUMBER}'
+
+                            aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin \$ECR_REGISTRY
+                            cd ~/marketplace
+                            docker compose -f docker-compose.prod.yml pull
+                            docker compose -f docker-compose.prod.yml up -d
+                            docker image prune -f
+                        "
+                    '''
+                }
+            }
+        }
     }
 
     post {
