@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: marketplace-config
+data:
+  KAFKA_BROKERS: {{ .Values.kafka.brokers | quote }}
+  ZOOKEEPER_CONNECT: {{ .Values.kafka.zookeeperConnect | quote }}
+  USER_SERVICE_URL: "{{ .Values.services.user.name }}:{{ .Values.services.user.port }}"
+  PRODUCT_SERVICE_URL: "{{ .Values.services.product.name }}:{{ .Values.services.product.port }}"
+  ORDER_SERVICE_URL: "{{ .Values.services.order.name }}:{{ .Values.services.order.port }}"

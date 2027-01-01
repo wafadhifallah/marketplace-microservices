@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.services.gateway.name }}
+spec:
+  replicas: {{ .Values.services.gateway.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.services.gateway.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.services.gateway.name }}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: {{ .Values.services.gateway.port | quote }}
+    spec:
+      containers:
+        - name: {{ .Values.services.gateway.name }}
+          image: "{{ .Values.image.registry }}/{{ .Values.services.gateway.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.services.gateway.port }}
+          envFrom:
+            - configMapRef:
+                name: marketplace-config
+          readinessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.services.gateway.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.services.gateway.port }}
+            initialDelaySeconds: 20
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.services.gateway.name }}
+spec:
+  type: {{ .Values.services.gateway.serviceType }}
+  selector:
+    app: {{ .Values.services.gateway.name }}
+  ports:
+    - port: 80
+      targetPort: {{ .Values.services.gateway.port }}

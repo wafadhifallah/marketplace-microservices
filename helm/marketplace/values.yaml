@@ -1,0 +1,31 @@
+image:
+  registry: 731152376232.dkr.ecr.us-east-1.amazonaws.com
+  tag: "8"
+  pullPolicy: IfNotPresent
+
+kafka:
+  brokers: "kafka:9092"
+  zookeeperConnect: "zookeeper:2181"
+
+services:
+  user:
+    name: user-service
+    repository: marketplace-user-service
+    port: 50051
+    replicas: 1
+  product:
+    name: product-service
+    repository: marketplace-product-service
+    port: 50052
+    replicas: 1
+  order:
+    name: order-service
+    repository: marketplace-order-service
+    port: 50053
+    replicas: 1
+  gateway:
+    name: api-gateway
+    repository: marketplace-api-gateway
+    port: 3000
+    replicas: 1
+    serviceType: LoadBalancer
