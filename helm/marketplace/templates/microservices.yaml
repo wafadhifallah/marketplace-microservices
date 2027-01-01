@@ -17,6 +17,7 @@ spec:
         prometheus.io/path: "/metrics"
         prometheus.io/port: {{ $svc.port | quote }}
     spec:
+      enableServiceLinks: false
       containers:
         - name: {{ $svc.name }}
           image: "{{ $.Values.image.registry }}/{{ $svc.repository }}:{{ $.Values.image.tag }}"
